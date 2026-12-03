@@ -10,33 +10,438 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AttendanceRouteImport } from './routes/attendance'
+import { Route as AuctionsRouteImport } from './routes/auctions'
+import { Route as ClientsRouteImport } from './routes/clients'
+import { Route as DocumentsRouteImport } from './routes/documents'
+import { Route as ExpensesRouteImport } from './routes/expenses'
+import { Route as FinancialReportsRouteImport } from './routes/financial-reports'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MarketRatesRouteImport } from './routes/market-rates'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as MaterialsRouteImport } from './routes/materials'
+import { Route as MyBidsRouteImport } from './routes/my-bids'
+import { Route as MyDocumentsRouteImport } from './routes/my-documents'
+import { Route as MyPaymentsRouteImport } from './routes/my-payments'
+import { Route as MyProjectsRouteImport } from './routes/my-projects'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as PaymentsRouteImport } from './routes/payments'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as PurchasesRouteImport } from './routes/purchases'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ScannerRouteImport } from './routes/scanner'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SuppliersRouteImport } from './routes/suppliers'
+import { Route as UpdatePasswordRouteImport } from './routes/update-password'
+import { Route as VisitsRouteImport } from './routes/visits'
+import { Route as WagePaymentsRouteImport } from './routes/wage-payments'
+import { Route as WorkforceRouteImport } from './routes/workforce'
+import { Route as ClientsIdRouteImport } from './routes/clients.$id'
+import { Route as ProjectsIdRouteImport } from './routes/projects.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AttendanceRoute = AttendanceRouteImport.update({
+  id: '/attendance',
+  path: '/attendance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuctionsRoute = AuctionsRouteImport.update({
+  id: '/auctions',
+  path: '/auctions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientsRoute = ClientsRouteImport.update({
+  id: '/clients',
+  path: '/clients',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentsRoute = DocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpensesRoute = ExpensesRouteImport.update({
+  id: '/expenses',
+  path: '/expenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinancialReportsRoute = FinancialReportsRouteImport.update({
+  id: '/financial-reports',
+  path: '/financial-reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketRatesRoute = MarketRatesRouteImport.update({
+  id: '/market-rates',
+  path: '/market-rates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaterialsRoute = MaterialsRouteImport.update({
+  id: '/materials',
+  path: '/materials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyBidsRoute = MyBidsRouteImport.update({
+  id: '/my-bids',
+  path: '/my-bids',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyDocumentsRoute = MyDocumentsRouteImport.update({
+  id: '/my-documents',
+  path: '/my-documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyPaymentsRoute = MyPaymentsRouteImport.update({
+  id: '/my-payments',
+  path: '/my-payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyProjectsRoute = MyProjectsRouteImport.update({
+  id: '/my-projects',
+  path: '/my-projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentsRoute = PaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PurchasesRoute = PurchasesRouteImport.update({
+  id: '/purchases',
+  path: '/purchases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScannerRoute = ScannerRouteImport.update({
+  id: '/scanner',
+  path: '/scanner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuppliersRoute = SuppliersRouteImport.update({
+  id: '/suppliers',
+  path: '/suppliers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UpdatePasswordRoute = UpdatePasswordRouteImport.update({
+  id: '/update-password',
+  path: '/update-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitsRoute = VisitsRouteImport.update({
+  id: '/visits',
+  path: '/visits',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WagePaymentsRoute = WagePaymentsRouteImport.update({
+  id: '/wage-payments',
+  path: '/wage-payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkforceRoute = WorkforceRouteImport.update({
+  id: '/workforce',
+  path: '/workforce',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientsIdRoute = ClientsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ClientsRoute,
+} as any)
+const ProjectsIdRoute = ProjectsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ProjectsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/attendance': typeof AttendanceRoute
+  '/auctions': typeof AuctionsRoute
+  '/clients': typeof ClientsRouteWithChildren
+  '/documents': typeof DocumentsRoute
+  '/expenses': typeof ExpensesRoute
+  '/financial-reports': typeof FinancialReportsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/market-rates': typeof MarketRatesRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/materials': typeof MaterialsRoute
+  '/my-bids': typeof MyBidsRoute
+  '/my-documents': typeof MyDocumentsRoute
+  '/my-payments': typeof MyPaymentsRoute
+  '/my-projects': typeof MyProjectsRoute
+  '/notifications': typeof NotificationsRoute
+  '/payments': typeof PaymentsRoute
+  '/profile': typeof ProfileRoute
+  '/projects': typeof ProjectsRouteWithChildren
+  '/purchases': typeof PurchasesRoute
+  '/register': typeof RegisterRoute
+  '/reports': typeof ReportsRoute
+  '/scanner': typeof ScannerRoute
+  '/settings': typeof SettingsRoute
+  '/suppliers': typeof SuppliersRoute
+  '/update-password': typeof UpdatePasswordRoute
+  '/visits': typeof VisitsRoute
+  '/wage-payments': typeof WagePaymentsRoute
+  '/workforce': typeof WorkforceRoute
+  '/clients/$id': typeof ClientsIdRoute
+  '/projects/$id': typeof ProjectsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/attendance': typeof AttendanceRoute
+  '/auctions': typeof AuctionsRoute
+  '/clients': typeof ClientsRouteWithChildren
+  '/documents': typeof DocumentsRoute
+  '/expenses': typeof ExpensesRoute
+  '/financial-reports': typeof FinancialReportsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/market-rates': typeof MarketRatesRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/materials': typeof MaterialsRoute
+  '/my-bids': typeof MyBidsRoute
+  '/my-documents': typeof MyDocumentsRoute
+  '/my-payments': typeof MyPaymentsRoute
+  '/my-projects': typeof MyProjectsRoute
+  '/notifications': typeof NotificationsRoute
+  '/payments': typeof PaymentsRoute
+  '/profile': typeof ProfileRoute
+  '/projects': typeof ProjectsRouteWithChildren
+  '/purchases': typeof PurchasesRoute
+  '/register': typeof RegisterRoute
+  '/reports': typeof ReportsRoute
+  '/scanner': typeof ScannerRoute
+  '/settings': typeof SettingsRoute
+  '/suppliers': typeof SuppliersRoute
+  '/update-password': typeof UpdatePasswordRoute
+  '/visits': typeof VisitsRoute
+  '/wage-payments': typeof WagePaymentsRoute
+  '/workforce': typeof WorkforceRoute
+  '/clients/$id': typeof ClientsIdRoute
+  '/projects/$id': typeof ProjectsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/attendance': typeof AttendanceRoute
+  '/auctions': typeof AuctionsRoute
+  '/clients': typeof ClientsRouteWithChildren
+  '/documents': typeof DocumentsRoute
+  '/expenses': typeof ExpensesRoute
+  '/financial-reports': typeof FinancialReportsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/market-rates': typeof MarketRatesRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/materials': typeof MaterialsRoute
+  '/my-bids': typeof MyBidsRoute
+  '/my-documents': typeof MyDocumentsRoute
+  '/my-payments': typeof MyPaymentsRoute
+  '/my-projects': typeof MyProjectsRoute
+  '/notifications': typeof NotificationsRoute
+  '/payments': typeof PaymentsRoute
+  '/profile': typeof ProfileRoute
+  '/projects': typeof ProjectsRouteWithChildren
+  '/purchases': typeof PurchasesRoute
+  '/register': typeof RegisterRoute
+  '/reports': typeof ReportsRoute
+  '/scanner': typeof ScannerRoute
+  '/settings': typeof SettingsRoute
+  '/suppliers': typeof SuppliersRoute
+  '/update-password': typeof UpdatePasswordRoute
+  '/visits': typeof VisitsRoute
+  '/wage-payments': typeof WagePaymentsRoute
+  '/workforce': typeof WorkforceRoute
+  '/clients/$id': typeof ClientsIdRoute
+  '/projects/$id': typeof ProjectsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/attendance'
+    | '/auctions'
+    | '/clients'
+    | '/documents'
+    | '/expenses'
+    | '/financial-reports'
+    | '/forgot-password'
+    | '/login'
+    | '/market-rates'
+    | '/marketplace'
+    | '/materials'
+    | '/my-bids'
+    | '/my-documents'
+    | '/my-payments'
+    | '/my-projects'
+    | '/notifications'
+    | '/payments'
+    | '/profile'
+    | '/projects'
+    | '/purchases'
+    | '/register'
+    | '/reports'
+    | '/scanner'
+    | '/settings'
+    | '/suppliers'
+    | '/update-password'
+    | '/visits'
+    | '/wage-payments'
+    | '/workforce'
+    | '/clients/$id'
+    | '/projects/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/attendance'
+    | '/auctions'
+    | '/clients'
+    | '/documents'
+    | '/expenses'
+    | '/financial-reports'
+    | '/forgot-password'
+    | '/login'
+    | '/market-rates'
+    | '/marketplace'
+    | '/materials'
+    | '/my-bids'
+    | '/my-documents'
+    | '/my-payments'
+    | '/my-projects'
+    | '/notifications'
+    | '/payments'
+    | '/profile'
+    | '/projects'
+    | '/purchases'
+    | '/register'
+    | '/reports'
+    | '/scanner'
+    | '/settings'
+    | '/suppliers'
+    | '/update-password'
+    | '/visits'
+    | '/wage-payments'
+    | '/workforce'
+    | '/clients/$id'
+    | '/projects/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/attendance'
+    | '/auctions'
+    | '/clients'
+    | '/documents'
+    | '/expenses'
+    | '/financial-reports'
+    | '/forgot-password'
+    | '/login'
+    | '/market-rates'
+    | '/marketplace'
+    | '/materials'
+    | '/my-bids'
+    | '/my-documents'
+    | '/my-payments'
+    | '/my-projects'
+    | '/notifications'
+    | '/payments'
+    | '/profile'
+    | '/projects'
+    | '/purchases'
+    | '/register'
+    | '/reports'
+    | '/scanner'
+    | '/settings'
+    | '/suppliers'
+    | '/update-password'
+    | '/visits'
+    | '/wage-payments'
+    | '/workforce'
+    | '/clients/$id'
+    | '/projects/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AttendanceRoute: typeof AttendanceRoute
+  AuctionsRoute: typeof AuctionsRoute
+  ClientsRoute: typeof ClientsRouteWithChildren
+  DocumentsRoute: typeof DocumentsRoute
+  ExpensesRoute: typeof ExpensesRoute
+  FinancialReportsRoute: typeof FinancialReportsRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LoginRoute: typeof LoginRoute
+  MarketRatesRoute: typeof MarketRatesRoute
+  MarketplaceRoute: typeof MarketplaceRoute
+  MaterialsRoute: typeof MaterialsRoute
+  MyBidsRoute: typeof MyBidsRoute
+  MyDocumentsRoute: typeof MyDocumentsRoute
+  MyPaymentsRoute: typeof MyPaymentsRoute
+  MyProjectsRoute: typeof MyProjectsRoute
+  NotificationsRoute: typeof NotificationsRoute
+  PaymentsRoute: typeof PaymentsRoute
+  ProfileRoute: typeof ProfileRoute
+  ProjectsRoute: typeof ProjectsRouteWithChildren
+  PurchasesRoute: typeof PurchasesRoute
+  RegisterRoute: typeof RegisterRoute
+  ReportsRoute: typeof ReportsRoute
+  ScannerRoute: typeof ScannerRoute
+  SettingsRoute: typeof SettingsRoute
+  SuppliersRoute: typeof SuppliersRoute
+  UpdatePasswordRoute: typeof UpdatePasswordRoute
+  VisitsRoute: typeof VisitsRoute
+  WagePaymentsRoute: typeof WagePaymentsRoute
+  WorkforceRoute: typeof WorkforceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +453,280 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/attendance': {
+      id: '/attendance'
+      path: '/attendance'
+      fullPath: '/attendance'
+      preLoaderRoute: typeof AttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auctions': {
+      id: '/auctions'
+      path: '/auctions'
+      fullPath: '/auctions'
+      preLoaderRoute: typeof AuctionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clients': {
+      id: '/clients'
+      path: '/clients'
+      fullPath: '/clients'
+      preLoaderRoute: typeof ClientsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documents': {
+      id: '/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof DocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expenses': {
+      id: '/expenses'
+      path: '/expenses'
+      fullPath: '/expenses'
+      preLoaderRoute: typeof ExpensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/financial-reports': {
+      id: '/financial-reports'
+      path: '/financial-reports'
+      fullPath: '/financial-reports'
+      preLoaderRoute: typeof FinancialReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market-rates': {
+      id: '/market-rates'
+      path: '/market-rates'
+      fullPath: '/market-rates'
+      preLoaderRoute: typeof MarketRatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/materials': {
+      id: '/materials'
+      path: '/materials'
+      fullPath: '/materials'
+      preLoaderRoute: typeof MaterialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-bids': {
+      id: '/my-bids'
+      path: '/my-bids'
+      fullPath: '/my-bids'
+      preLoaderRoute: typeof MyBidsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-documents': {
+      id: '/my-documents'
+      path: '/my-documents'
+      fullPath: '/my-documents'
+      preLoaderRoute: typeof MyDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-payments': {
+      id: '/my-payments'
+      path: '/my-payments'
+      fullPath: '/my-payments'
+      preLoaderRoute: typeof MyPaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-projects': {
+      id: '/my-projects'
+      path: '/my-projects'
+      fullPath: '/my-projects'
+      preLoaderRoute: typeof MyProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payments': {
+      id: '/payments'
+      path: '/payments'
+      fullPath: '/payments'
+      preLoaderRoute: typeof PaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/purchases': {
+      id: '/purchases'
+      path: '/purchases'
+      fullPath: '/purchases'
+      preLoaderRoute: typeof PurchasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scanner': {
+      id: '/scanner'
+      path: '/scanner'
+      fullPath: '/scanner'
+      preLoaderRoute: typeof ScannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/suppliers': {
+      id: '/suppliers'
+      path: '/suppliers'
+      fullPath: '/suppliers'
+      preLoaderRoute: typeof SuppliersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/update-password': {
+      id: '/update-password'
+      path: '/update-password'
+      fullPath: '/update-password'
+      preLoaderRoute: typeof UpdatePasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visits': {
+      id: '/visits'
+      path: '/visits'
+      fullPath: '/visits'
+      preLoaderRoute: typeof VisitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wage-payments': {
+      id: '/wage-payments'
+      path: '/wage-payments'
+      fullPath: '/wage-payments'
+      preLoaderRoute: typeof WagePaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workforce': {
+      id: '/workforce'
+      path: '/workforce'
+      fullPath: '/workforce'
+      preLoaderRoute: typeof WorkforceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clients/$id': {
+      id: '/clients/$id'
+      path: '/$id'
+      fullPath: '/clients/$id'
+      preLoaderRoute: typeof ClientsIdRouteImport
+      parentRoute: typeof ClientsRoute
+    }
+    '/projects/$id': {
+      id: '/projects/$id'
+      path: '/$id'
+      fullPath: '/projects/$id'
+      preLoaderRoute: typeof ProjectsIdRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
   }
 }
 
+interface ClientsRouteChildren {
+  ClientsIdRoute: typeof ClientsIdRoute
+}
+
+const ClientsRouteChildren: ClientsRouteChildren = {
+  ClientsIdRoute: ClientsIdRoute,
+}
+
+const ClientsRouteWithChildren =
+  ClientsRoute._addFileChildren(ClientsRouteChildren)
+
+interface ProjectsRouteChildren {
+  ProjectsIdRoute: typeof ProjectsIdRoute
+}
+
+const ProjectsRouteChildren: ProjectsRouteChildren = {
+  ProjectsIdRoute: ProjectsIdRoute,
+}
+
+const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
+  ProjectsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AttendanceRoute: AttendanceRoute,
+  AuctionsRoute: AuctionsRoute,
+  ClientsRoute: ClientsRouteWithChildren,
+  DocumentsRoute: DocumentsRoute,
+  ExpensesRoute: ExpensesRoute,
+  FinancialReportsRoute: FinancialReportsRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  LoginRoute: LoginRoute,
+  MarketRatesRoute: MarketRatesRoute,
+  MarketplaceRoute: MarketplaceRoute,
+  MaterialsRoute: MaterialsRoute,
+  MyBidsRoute: MyBidsRoute,
+  MyDocumentsRoute: MyDocumentsRoute,
+  MyPaymentsRoute: MyPaymentsRoute,
+  MyProjectsRoute: MyProjectsRoute,
+  NotificationsRoute: NotificationsRoute,
+  PaymentsRoute: PaymentsRoute,
+  ProfileRoute: ProfileRoute,
+  ProjectsRoute: ProjectsRouteWithChildren,
+  PurchasesRoute: PurchasesRoute,
+  RegisterRoute: RegisterRoute,
+  ReportsRoute: ReportsRoute,
+  ScannerRoute: ScannerRoute,
+  SettingsRoute: SettingsRoute,
+  SuppliersRoute: SuppliersRoute,
+  UpdatePasswordRoute: UpdatePasswordRoute,
+  VisitsRoute: VisitsRoute,
+  WagePaymentsRoute: WagePaymentsRoute,
+  WorkforceRoute: WorkforceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

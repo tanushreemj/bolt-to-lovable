@@ -1,0 +1,20 @@
+{
+  "source": "bolt",
+  "artifact": "project-bolt-sb1-mxdb2wpn.zip",
+  "capabilities": [
+    { "capability": "application code and routes", "source": "BuildPilot React/Vite export; login and dashboards included, most imported route modules missing", "outcome": "rebuild the included experience and referenced workflows in the Lovable TanStack app", "status": "in_progress", "next_action": "complete routes and verify the preview" },
+    { "capability": "database schema", "source": "six SQL migrations; 21 application tables", "outcome": "recreate schema, indexes, policies, and data integrity rules in Lovable Cloud", "status": "in_progress", "next_action": "apply the Cloud migration and verify tables and access rules" },
+    { "capability": "application records", "source": "no CSV or JSON record exports attached", "outcome": "import filtered exports after preview; the preview has no existing business records", "status": "pending", "next_action": "request table exports after preview" },
+    { "capability": "auth identities and profiles", "source": "source Auth is referenced; user export is absent", "outcome": "migrate identities and profiles to Lovable Cloud with verified-email first sign-in and password setup", "status": "pending", "next_action": "request the user export with original IDs and emails, then verify first sign-in" },
+    { "capability": "authorization and roles", "source": "contractor/client roles and table/storage RLS policies in SQL", "outcome": "preserve role-scoped access and data policies in Lovable Cloud", "status": "in_progress", "next_action": "apply and test the policies after schema creation" },
+    { "capability": "uploaded storage object bytes", "source": "private document and property buckets are referenced; no object export attached", "outcome": "recreate buckets and access rules; existing file bytes remain pending", "status": "pending", "next_action": "request storage object export after preview" },
+    { "capability": "external providers", "source": "none detected", "outcome": "none to retain", "status": "verified", "next_action": "none" },
+    { "capability": "public endpoints", "source": "none detected", "outcome": "none to recreate", "status": "verified", "next_action": "none" },
+    { "capability": "auth callbacks", "source": "no custom callback route detected", "outcome": "replace source auth with Lovable Cloud Auth", "status": "in_progress", "next_action": "verify Cloud sign-in and account setup" },
+    { "capability": "webhooks", "source": "none detected", "outcome": "none to preserve", "status": "verified", "next_action": "none" },
+    { "capability": "schedules", "source": "none detected", "outcome": "none to preserve", "status": "verified", "next_action": "none" },
+    { "capability": "secrets and environment", "source": "VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY named in source; .env excluded", "outcome": "use generated Lovable Cloud project configuration; no source secret requested", "status": "in_progress", "next_action": "verify preview client configuration" },
+    { "capability": "cutover", "source": "source project remains separate; no external endpoint callers detected", "outcome": "no source shutdown or deletion performed", "status": "pending", "next_action": "confirm cutover after data and user migration" },
+    { "capability": "migration verification", "source": "source archive and its schema", "outcome": "verify important routes, safe data flow, and sign-in; imported-user checks await exports", "status": "in_progress", "next_action": "finish preview and report outstanding data and identity blockers" }
+  ]
+}

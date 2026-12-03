@@ -1,0 +1,12 @@
+DROP POLICY clients_write_owned ON public.clients;
+CREATE POLICY clients_insert_owned ON public.clients FOR INSERT TO authenticated WITH CHECK(owner_id=(SELECT auth.uid()));
+CREATE POLICY clients_update_owned ON public.clients FOR UPDATE TO authenticated USING(owner_id=(SELECT auth.uid())) WITH CHECK(owner_id=(SELECT auth.uid()));
+CREATE POLICY clients_delete_owned ON public.clients FOR DELETE TO authenticated USING(owner_id=(SELECT auth.uid()));
+DROP POLICY projects_write_owned ON public.projects;
+CREATE POLICY projects_insert_owned ON public.projects FOR INSERT TO authenticated WITH CHECK(owner_id=(SELECT auth.uid()));
+CREATE POLICY projects_update_owned ON public.projects FOR UPDATE TO authenticated USING(owner_id=(SELECT auth.uid())) WITH CHECK(owner_id=(SELECT auth.uid()));
+CREATE POLICY projects_delete_owned ON public.projects FOR DELETE TO authenticated USING(owner_id=(SELECT auth.uid()));
+DROP POLICY stages_write_owned ON public.project_stages;
+CREATE POLICY stages_insert_owned ON public.project_stages FOR INSERT TO authenticated WITH CHECK(EXISTS(SELECT 1 FROM public.projects p WHERE p.id=project_stages.project_id AND p.owner_id=(SELECT auth.uid())));
+CREATE POLICY stages_update_owned ON public.project_stages FOR UPDATE TO authenticated USING(EXISTS(SELECT 1 FROM public.projects p WHERE p.id=project_stages.project_id AND p.owner_id=(SELECT auth.uid()))) WITH CHECK(EXISTS(SELECT 1 FROM public.projects p WHERE p.id=project_stages.project_id AND p.owner_id=(SELECT auth.uid())));
+CREATE POLICY stages_delete_owned ON public.project_stages FOR DELETE TO authenticated USING(EXISTS(SELECT 1 FROM public.projects p WHERE p.id=project_stages.project_id AND p.owner_id=(SELECT auth.uid())));

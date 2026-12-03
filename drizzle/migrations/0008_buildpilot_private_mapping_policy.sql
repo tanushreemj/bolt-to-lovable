@@ -1,0 +1,1 @@
+CREATE POLICY user_migration_map_service_only ON public.user_migration_map FOR ALL TO service_role USING(true) WITH CHECK(true);
