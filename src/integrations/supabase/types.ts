@@ -1097,6 +1097,10 @@ export type Database = {
       close_expired_auction: { Args: { p_auction_id: string }; Returns: Json }
       confirm_auction_sale: { Args: { p_auction_id: string }; Returns: Json }
       current_user_has_bid: { Args: { p_auction_id: string }; Returns: boolean }
+      current_user_has_property_visit: {
+        Args: { p_property_id: string }
+        Returns: boolean
+      }
       get_auction_highest_bid: {
         Args: { p_auction_id: string }
         Returns: number

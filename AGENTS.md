@@ -29,4 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- BuildPilot screens use TanStack file routes; user-scoped browser queries rely on Lovable Cloud Auth and RLS, while auction settlement and legacy identity linking stay in guarded database functions. Why: route, data, and financial rules must hold outside the interface too.
+- BuildPilot screens use TanStack file routes; user-scoped browser queries rely on Lovable Cloud Auth and RLS, while auction settlement, legacy identity linking, and narrowly scoped relationship checks that prevent RLS recursion use guarded database functions with fixed search paths. Why: access, route, data, and financial rules must hold outside the interface without cyclic policy checks.
