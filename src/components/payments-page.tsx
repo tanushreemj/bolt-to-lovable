@@ -12,6 +12,7 @@ import { EmptyState, PageHeader, StatusPill } from "@/components/page-kit";
 import { formatDate, formatINR, labelFor } from "@/lib/format";
 import { uploadUserFile } from "@/lib/storage";
 import { useAuth } from "@/context/auth-context";
+import { fetchAllPages } from "@/lib/paginated";
 
 type ClientOption = { id: string; name: string; owner_id: string };
 type ProjectOption = { id: string; name: string };
@@ -56,19 +57,35 @@ export function PaymentsPage() {
 
   const refresh = useCallback(async () => {
     setLoading(true);
-    const [transactionResult, clientResult, projectResult, auctionResult] = await Promise.all([
-      supabase.from("transactions").select("*").order("txn_date", { ascending: false }).limit(500),
-      supabase.from("clients").select("id,name,owner_id"),
-      supabase.from("projects").select("id,name"),
-      contractor ? supabase.from("auctions").select("id,property_id").in("sale_status", ["provisional", "awaiting_payment"]) : Promise.resolve({ data: [], error: null }),
-    ]);
-    const requestError = transactionResult.error ?? clientResult.error ?? projectResult.error ?? auctionResult.error;
-    setError(requestError?.message ?? null);
-    setTransactions((transactionResult.data ?? []) as TransactionRow[]);
-    setClients((clientResult.data ?? []) as ClientOption[]);
-    setProjects((projectResult.data ?? []) as ProjectOption[]);
-    setAuctions((auctionResult.data ?? []) as AuctionOption[]);
-    setLoading(false);
+    try {
+      const [transactionRows, clientRows, projectRows, auctionRows] = await Promise.all([
+        fetchAllPages<TransactionRow>(async (start, end) => {
+          const { data, error } = await supabase.from("transactions").select("*").order("txn_date", { ascending: false }).range(start, end);
+          return { data: data as TransactionRow[] | null, error };
+        }),
+        fetchAllPages<ClientOption>(async (start, end) => {
+          const { data, error } = await supabase.from("clients").select("id,name,owner_id").range(start, end);
+          return { data: data as ClientOption[] | null, error };
+        }),
+        fetchAllPages<ProjectOption>(async (start, end) => {
+          const { data, error } = await supabase.from("projects").select("id,name").range(start, end);
+          return { data: data as ProjectOption[] | null, error };
+        }),
+        contractor ? fetchAllPages<AuctionOption>(async (start, end) => {
+          const { data, error } = await supabase.from("auctions").select("id,property_id").in("sale_status", ["provisional", "awaiting_payment"]).range(start, end);
+          return { data: data as AuctionOption[] | null, error };
+        }) : Promise.resolve([] as AuctionOption[]),
+      ]);
+      setError(null);
+      setTransactions(transactionRows);
+      setClients(clientRows);
+      setProjects(projectRows);
+      setAuctions(auctionRows);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not load the payment ledger.");
+    } finally {
+      setLoading(false);
+    }
   }, [contractor]);
 
   useEffect(() => { void refresh(); }, [refresh]);

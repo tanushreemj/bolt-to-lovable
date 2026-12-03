@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { estimateMarketValue, nextMinimumBid, sumVerified } from "@/lib/buildpilot-domain";
+import { estimateMarketValue, MIN_PASSWORD_LENGTH, nextMinimumBid, sumVerified } from "@/lib/buildpilot-domain";
 
 describe("BuildPilot business calculations", () => {
+  it("keeps the source account password minimum at six characters", () => {
+    expect(MIN_PASSWORD_LENGTH).toBe(6);
+  });
+
   it("multiplies the supplied Bengaluru house rates by the built-up area", () => {
     expect(estimateMarketValue(1200, { rate_min: 4500, rate_avg: 6000, rate_max: 9000 })).toEqual({
       min: 5_400_000,

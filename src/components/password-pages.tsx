@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/page-kit";
 import { useAuth } from "@/context/auth-context";
 import { supabase } from "@/integrations/supabase/client";
+import { MIN_PASSWORD_LENGTH } from "@/lib/buildpilot-domain";
 
 export function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -53,10 +54,10 @@ export function UpdatePasswordPage() {
 
   return (
     <main className="mx-auto min-h-screen max-w-lg px-5 py-16">
-      <PageHeader title="Choose a new password" description="Use at least eight characters for your BuildPilot account." />
+      <PageHeader title="Choose a new password" description={`Use at least ${MIN_PASSWORD_LENGTH} characters for your BuildPilot account.`} />
       <form onSubmit={submit} className="space-y-4 rounded-lg border border-border bg-card p-5 shadow-card">
-        <div className="space-y-2"><Label htmlFor="new-password">New password</Label><Input id="new-password" type="password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} /></div>
-        <div className="space-y-2"><Label htmlFor="confirm-password">Confirm password</Label><Input id="confirm-password" type="password" minLength={8} required value={confirmation} onChange={(event) => setConfirmation(event.target.value)} /></div>
+        <div className="space-y-2"><Label htmlFor="new-password">New password</Label><Input id="new-password" type="password" minLength={MIN_PASSWORD_LENGTH} required value={password} onChange={(event) => setPassword(event.target.value)} /></div>
+        <div className="space-y-2"><Label htmlFor="confirm-password">Confirm password</Label><Input id="confirm-password" type="password" minLength={MIN_PASSWORD_LENGTH} required value={confirmation} onChange={(event) => setConfirmation(event.target.value)} /></div>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <Button type="submit" disabled={busy}>{busy ? "Saving…" : "Update password"}</Button>
       </form>

@@ -9,6 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { formatDate, formatINR, labelFor } from "@/lib/format";
 import { sumVerified } from "@/lib/buildpilot-domain";
 import { ArrowDownLeft, ArrowUpRight, IndianRupee } from "lucide-react";
+import { fetchAllPages } from "@/lib/paginated";
 
 type TransactionRow = { id: string; amount: number; type: string; method: string; txn_date: string; description: string; status: string; reference_no: string };
 
@@ -19,17 +20,18 @@ function quoteCsv(value: unknown) {
 export function ReportsPage() {
   const [transactions, setTransactions] = useState<TransactionRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
 
   useEffect(() => {
     let active = true;
-    void supabase.from("transactions").select("id,amount,type,method,txn_date,description,status,reference_no").order("txn_date", { ascending: false }).limit(1000).then(({ data }) => {
-      if (active) {
-        setTransactions((data ?? []) as TransactionRow[]);
-        setLoading(false);
-      }
-    });
+    void fetchAllPages<TransactionRow>(async (start, end) => {
+      const { data, error: queryError } = await supabase.from("transactions").select("id,amount,type,method,txn_date,description,status,reference_no").order("txn_date", { ascending: false }).range(start, end);
+      return { data: data as TransactionRow[] | null, error: queryError };
+    }).then((rows) => { if (active) setTransactions(rows); }).catch((caught: unknown) => {
+      if (active) setError(caught instanceof Error ? caught.message : "Could not load the payment report.");
+    }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
 
@@ -58,6 +60,7 @@ export function ReportsPage() {
         description="Review payment movement and export a date-filtered ledger. Only verified receipts count toward collected totals."
         actions={<><Button variant="outline" onClick={() => window.print()}><Printer /> Print / save PDF</Button><Button onClick={exportCsv} disabled={filtered.length === 0}><Download /> Export CSV</Button></>}
       />
+      {error && <p role="alert" className="mb-4 rounded-md border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
       <div className="mb-5 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-card p-4 shadow-card">
         <div className="space-y-2"><Label htmlFor="report-from">From</Label><Input id="report-from" type="date" value={fromDate} onChange={(event) => setFromDate(event.target.value)} /></div>
         <div className="space-y-2"><Label htmlFor="report-to">To</Label><Input id="report-to" type="date" value={toDate} onChange={(event) => setToDate(event.target.value)} /></div>

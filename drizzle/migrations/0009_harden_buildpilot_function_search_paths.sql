@@ -1,0 +1,12 @@
+ALTER FUNCTION public.advance_auction_to_next_bidder(uuid) SET search_path = pg_catalog;
+ALTER FUNCTION public.audit_buildpilot_change() SET search_path = pg_catalog;
+ALTER FUNCTION public.cancel_property_visit(uuid) SET search_path = pg_catalog;
+ALTER FUNCTION public.claim_legacy_user() SET search_path = pg_catalog;
+ALTER FUNCTION public.close_expired_auction(uuid) SET search_path = pg_catalog;
+ALTER FUNCTION public.confirm_auction_sale(uuid) SET search_path = pg_catalog;
+ALTER FUNCTION public.current_user_has_bid(uuid) SET search_path = pg_catalog;
+ALTER FUNCTION public.get_auction_highest_bid(uuid) SET search_path = pg_catalog;
+ALTER FUNCTION public.handle_new_auth_user() SET search_path = pg_catalog;
+ALTER FUNCTION public.link_client_account(uuid) SET search_path = pg_catalog;
+ALTER FUNCTION public.place_auction_bid(uuid, numeric) SET search_path = pg_catalog;
+ALTER FUNCTION public.set_auction_payment_deadline(uuid, timestamptz) SET search_path = pg_catalog;

@@ -13,6 +13,7 @@ import { formatDate, formatINR, labelFor } from "@/lib/format";
 import type { ReferenceTable, ResourceDefinition, ResourceField } from "@/lib/resource-definitions";
 import { useAuth } from "@/context/auth-context";
 import { uploadUserFile } from "@/lib/storage";
+import { fetchAllPages } from "@/lib/paginated";
 
 type DataRow = Record<string, unknown> & { id: string };
 type RefOption = { value: string; label: string };
@@ -21,6 +22,7 @@ interface DynamicQuery extends PromiseLike<DynamicResponse> {
   select(columns?: string): DynamicQuery;
   eq(column: string, value: unknown): DynamicQuery;
   order(column: string, options?: { ascending?: boolean }): DynamicQuery;
+  range(start: number, end: number): DynamicQuery;
   insert(values: unknown): DynamicQuery;
   update(values: unknown): DynamicQuery;
   delete(): DynamicQuery;
@@ -112,11 +114,15 @@ export function ResourcePage({ resource }: { resource: ResourceDefinition }) {
 
   const refresh = useCallback(async () => {
     setLoading(true);
-    const { data, error: queryError } = await dataClient.from(resource.table).select("*");
-    if (queryError) setError(queryError.message);
-    else {
+    try {
+      const allRows = await fetchAllPages<DataRow>(async (start, end) => {
+        const { data, error } = await dataClient.from(resource.table).select("*").range(start, end);
+        return { data: Array.isArray(data) ? data as DataRow[] : [], error };
+      });
       setError(null);
-      setRows(Array.isArray(data) ? data as DataRow[] : []);
+      setRows(allRows);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not load these records.");
     }
     setLoading(false);
   }, [resource.table]);

@@ -4,6 +4,8 @@ export interface RateRange {
   rate_max: number;
 }
 
+export const MIN_PASSWORD_LENGTH = 6;
+
 export function estimateMarketValue(areaSqft: number, rates: RateRange) {
   const area = Math.max(0, Number.isFinite(areaSqft) ? areaSqft : 0);
   return {

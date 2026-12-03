@@ -11,6 +11,7 @@ import { EmptyState, PageHeader } from "@/components/page-kit";
 import { formatDate } from "@/lib/format";
 import { createFileUrl, uploadUserFile } from "@/lib/storage";
 import { useAuth } from "@/context/auth-context";
+import { fetchAllPages } from "@/lib/paginated";
 
 type DocumentRow = { id: string; owner_id: string; client_id: string | null; project_id: string | null; name: string; doc_type: string; storage_path: string; size_bytes: number; mime: string; created_at: string };
 type Choice = { id: string; name: string };
@@ -33,16 +34,30 @@ export function DocumentsPage({ scanner = false }: { scanner?: boolean }) {
 
   const refresh = useCallback(async () => {
     setLoading(true);
-    const [docs, clientRows, projectRows] = await Promise.all([
-      supabase.from("documents").select("*").order("created_at", { ascending: false }),
-      supabase.from("clients").select("id,name"),
-      supabase.from("projects").select("id,name"),
-    ]);
-    setError(docs.error?.message ?? clientRows.error?.message ?? projectRows.error?.message ?? null);
-    setDocuments((docs.data ?? []) as DocumentRow[]);
-    setClients((clientRows.data ?? []) as Choice[]);
-    setProjects((projectRows.data ?? []) as Choice[]);
-    setLoading(false);
+    try {
+      const [documentsRows, clientRows, projectRows] = await Promise.all([
+        fetchAllPages<DocumentRow>(async (start, end) => {
+          const { data, error: queryError } = await supabase.from("documents").select("*").order("created_at", { ascending: false }).range(start, end);
+          return { data: data as DocumentRow[] | null, error: queryError };
+        }),
+        fetchAllPages<Choice>(async (start, end) => {
+          const { data, error: queryError } = await supabase.from("clients").select("id,name").range(start, end);
+          return { data: data as Choice[] | null, error: queryError };
+        }),
+        fetchAllPages<Choice>(async (start, end) => {
+          const { data, error: queryError } = await supabase.from("projects").select("id,name").range(start, end);
+          return { data: data as Choice[] | null, error: queryError };
+        }),
+      ]);
+      setError(null);
+      setDocuments(documentsRows);
+      setClients(clientRows);
+      setProjects(projectRows);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not load stored documents.");
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => { void refresh(); }, [refresh]);
@@ -130,12 +145,12 @@ export function DocumentsPage({ scanner = false }: { scanner?: boolean }) {
         <DialogContent>
           <DialogHeader><DialogTitle>Upload a document</DialogTitle><DialogDescription>Files are private unless you link them to a client record.</DialogDescription></DialogHeader>
           <form onSubmit={submit} className="space-y-4">
-            <div className="space-y-2"><Label>File</Label><Input type="file" required accept="image/*,application/pdf" onChange={(event) => setFile(event.target.files?.[0] ?? null)} /></div>
-            <div className="space-y-2"><Label>Display name</Label><Input value={name} onChange={(event) => setName(event.target.value)} placeholder="Use the original file name" /></div>
+            <div className="space-y-2"><Label htmlFor="document-file">File</Label><Input id="document-file" type="file" required accept="image/*,application/pdf" onChange={(event) => setFile(event.target.files?.[0] ?? null)} /></div>
+            <div className="space-y-2"><Label htmlFor="document-display-name">Display name</Label><Input id="document-display-name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Use the original file name" /></div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2"><Label>Document type</Label><Select value={kind} onValueChange={setKind}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{["receipt", "invoice", "contract", "plan", "photo", "other"].map((value) => <SelectItem key={value} value={value}>{value[0]?.toUpperCase()}{value.slice(1)}</SelectItem>)}</SelectContent></Select></div>
-              <div className="space-y-2"><Label>Project</Label><Select value={projectId || "none"} onValueChange={(value) => setProjectId(value === "none" ? "" : value)}><SelectTrigger><SelectValue placeholder="Private file" /></SelectTrigger><SelectContent><SelectItem value="none">No project</SelectItem>{projects.map((project) => <SelectItem key={project.id} value={project.id}>{project.name}</SelectItem>)}</SelectContent></Select></div>
-              <div className="space-y-2 sm:col-span-2"><Label>Share with client</Label><Select value={clientId || "none"} onValueChange={(value) => setClientId(value === "none" ? "" : value)}><SelectTrigger><SelectValue placeholder="Keep private" /></SelectTrigger><SelectContent><SelectItem value="none">Keep private</SelectItem>{clients.map((client) => <SelectItem key={client.id} value={client.id}>{client.name}</SelectItem>)}</SelectContent></Select></div>
+              <div className="space-y-2"><Label htmlFor="document-type">Document type</Label><Select value={kind} onValueChange={setKind}><SelectTrigger id="document-type"><SelectValue /></SelectTrigger><SelectContent>{["receipt", "invoice", "contract", "plan", "photo", "other"].map((value) => <SelectItem key={value} value={value}>{value[0]?.toUpperCase()}{value.slice(1)}</SelectItem>)}</SelectContent></Select></div>
+              <div className="space-y-2"><Label htmlFor="document-project">Project</Label><Select value={projectId || "none"} onValueChange={(value) => setProjectId(value === "none" ? "" : value)}><SelectTrigger id="document-project"><SelectValue placeholder="Private file" /></SelectTrigger><SelectContent><SelectItem value="none">No project</SelectItem>{projects.map((project) => <SelectItem key={project.id} value={project.id}>{project.name}</SelectItem>)}</SelectContent></Select></div>
+              <div className="space-y-2 sm:col-span-2"><Label htmlFor="document-client">Share with client</Label><Select value={clientId || "none"} onValueChange={(value) => setClientId(value === "none" ? "" : value)}><SelectTrigger id="document-client"><SelectValue placeholder="Keep private" /></SelectTrigger><SelectContent><SelectItem value="none">Keep private</SelectItem>{clients.map((client) => <SelectItem key={client.id} value={client.id}>{client.name}</SelectItem>)}</SelectContent></Select></div>
             </div>
             <DialogFooter><Button type="button" variant="outline" onClick={() => setOpen(false)}>Cancel</Button><Button type="submit" disabled={busy || !file}>{busy ? "Uploading…" : "Upload"}</Button></DialogFooter>
           </form>

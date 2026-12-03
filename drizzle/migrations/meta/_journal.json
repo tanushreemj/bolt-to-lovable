@@ -64,6 +64,13 @@
       "when": 1796289674369,
       "tag": "0008_buildpilot_private_mapping_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796290379448,
+      "tag": "0009_harden_buildpilot_function_search_paths",
+      "breakpoints": true
     }
   ]
 }

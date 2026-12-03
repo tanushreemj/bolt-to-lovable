@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth, type AppRole } from "@/context/auth-context";
 import { cn } from "@/lib/utils";
+import { MIN_PASSWORD_LENGTH } from "@/lib/buildpilot-domain";
 
 function AuthShell({ children }: { children: ReactNode }) {
   return (
@@ -144,7 +145,7 @@ export function RegisterPage() {
           <div className="space-y-2"><Label htmlFor="register-name">Full name</Label><Input id="register-name" autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" /></div>
           <div className="space-y-2"><Label htmlFor="register-phone">Phone</Label><Input id="register-phone" type="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Phone number" /></div>
           <div className="space-y-2"><Label htmlFor="register-email">Email</Label><Input id="register-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /></div>
-          <div className="space-y-2"><Label htmlFor="register-password">Password</Label><Input id="register-password" type="password" autoComplete="new-password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" /></div>
+          <div className="space-y-2"><Label htmlFor="register-password">Password</Label><Input id="register-password" type="password" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} required value={password} onChange={(event) => setPassword(event.target.value)} placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`} /></div>
           <AuthMessage error={error} success={success} />
           <Button type="submit" className="h-10 w-full" disabled={busy}>{busy ? "Creating account…" : "Create account"}</Button>
         </form>

@@ -7,6 +7,7 @@ import { EmptyState, MetricTile, PageHeader, SectionHeading, StatusPill } from "
 import { formatCompactINR, formatDate, formatINR, labelFor } from "@/lib/format";
 import { sumVerified } from "@/lib/buildpilot-domain";
 import { useAuth } from "@/context/auth-context";
+import { fetchAllPages } from "@/lib/paginated";
 
 type ProjectRow = { id: string; name: string; status: string; progress: number; agreement_amount: number; expected_end_date: string | null };
 type TransactionRow = { id: string; amount: number; type: string; status: string; txn_date: string; description: string; client_id: string };
@@ -23,18 +24,28 @@ export function DashboardPage() {
     let active = true;
     async function load() {
       setLoading(true);
-      const [projectResult, transactionResult, clientsResult] = await Promise.all([
-        supabase.from("projects").select("id,name,status,progress,agreement_amount,expected_end_date").order("created_at", { ascending: false }).limit(80),
-        supabase.from("transactions").select("id,amount,type,status,txn_date,description,client_id").order("txn_date", { ascending: false }).limit(500),
-        supabase.from("clients").select("id", { count: "exact", head: true }),
-      ]);
-      if (!active) return;
-      const loadError = projectResult.error ?? transactionResult.error ?? clientsResult.error;
-      setError(loadError?.message ?? null);
-      setProjects((projectResult.data ?? []) as ProjectRow[]);
-      setTransactions((transactionResult.data ?? []) as TransactionRow[]);
-      setClientCount(clientsResult.count ?? 0);
-      setLoading(false);
+      try {
+        const [projectRows, transactionRows, clientsResult] = await Promise.all([
+          fetchAllPages<ProjectRow>(async (start, end) => {
+            const { data, error } = await supabase.from("projects").select("id,name,status,progress,agreement_amount,expected_end_date").order("created_at", { ascending: false }).range(start, end);
+            return { data: data as ProjectRow[] | null, error };
+          }),
+          fetchAllPages<TransactionRow>(async (start, end) => {
+            const { data, error } = await supabase.from("transactions").select("id,amount,type,status,txn_date,description,client_id").order("txn_date", { ascending: false }).range(start, end);
+            return { data: data as TransactionRow[] | null, error };
+          }),
+          supabase.from("clients").select("id", { count: "exact", head: true }),
+        ]);
+        if (!active) return;
+        setError(clientsResult.error?.message ?? null);
+        setProjects(projectRows);
+        setTransactions(transactionRows);
+        setClientCount(clientsResult.count ?? 0);
+      } catch (caught) {
+        if (active) setError(caught instanceof Error ? caught.message : "Could not refresh dashboard totals.");
+      } finally {
+        if (active) setLoading(false);
+      }
     }
     void load();
     return () => { active = false; };
@@ -52,7 +63,7 @@ export function DashboardPage() {
     <>
       <PageHeader
         eyebrow={formatDate(new Date())}
-        title={contractor ? `Good to see you, ${profile.full_name.split(" ")[0]}` : "Your project overview"}
+        title={contractor ? `Good to see you, ${profile.full_name.trim().split(" ")[0] || "there"}` : "Your project overview"}
         description={contractor ? "A clear view of your current work, client commitments, and verified cash flow." : "Follow project progress and the payments confirmed by your contractor."}
       />
       {error && <p role="alert" className="mb-4 rounded-md border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm text-destructive">Could not refresh all dashboard data: {error}</p>}
