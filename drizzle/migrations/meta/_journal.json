@@ -71,6 +71,13 @@
       "when": 1796290379448,
       "tag": "0009_harden_buildpilot_function_search_paths",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796291154731,
+      "tag": "0010_scope_property_photo_reads",
+      "breakpoints": true
     }
   ]
 }
